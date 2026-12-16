@@ -9,6 +9,7 @@ import { db } from '../../db/db'
 import { resolveVerseTarget } from './feed'
 import { QuickActions } from './QuickActions'
 import { QuranFeed } from './QuranFeed'
+import { SearchDialog } from './SearchDialog'
 import { useFeed } from './useFeed'
 
 /** Quran section: the full feed, opened at `/quran` or `/quran/:surah/:ayah`. */
@@ -40,6 +41,7 @@ export function QuranPage() {
         ref={headerRef}
         title={topSurah ? `Surah ${topSurah.number}` : 'Quran'}
         subtitle={topSurah ? `${topSurah.verseCount} verses` : undefined}
+        actions={<SearchDialog />}
       >
         <QuickActions bookmarks={bookmarks} />
       </Header>

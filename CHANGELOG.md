@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16
+
+- Add a search button in the Quran header (screens narrower than the desktop sidebar) with the same box as the sidebar: type a reference like 2:255 to jump to the verse, or any text to search
+
 ## 2026-11-12
 
 - Add a "This week" grid to the Daily tab (Sunday to Saturday, items by days, with counts); the record restarts every Sunday and keeps nothing older

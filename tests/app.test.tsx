@@ -247,6 +247,27 @@ describe('Quran feed', () => {
     expect((await screen.findByRole('alert')).textContent).toMatch(/Surah 1 has 7 verses/)
   })
 
+  it('searches or goes to a verse from the header dialog on small screens', async () => {
+    const router = renderApp('/quran')
+    fireEvent.click(await screen.findByRole('button', { name: 'Search or go to verse' }))
+    const dialog = await screen.findByRole('dialog', { name: 'Search or go to verse', hidden: true })
+    const input = within(dialog).getByRole('searchbox', { hidden: true })
+
+    fireEvent.change(input, { target: { value: '1:5' } })
+    fireEvent.submit(input.closest('form')!)
+    await vi.waitFor(() => expect(router.state.location.pathname).toBe('/quran/1/5'))
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Search or go to verse' }))
+    const again = within(await screen.findByRole('dialog', { name: 'Search or go to verse', hidden: true })).getByRole(
+      'searchbox',
+      { hidden: true },
+    )
+    fireEvent.change(again, { target: { value: 'mercy' } })
+    fireEvent.submit(again.closest('form')!)
+    await vi.waitFor(() => expect(router.state.location.pathname).toBe('/explore'))
+    expect(router.state.location.search).toBe('?q=mercy')
+  })
+
   it('remembers the scroll position when switching tabs', async () => {
     const router = renderApp('/quran/2/255')
     await screen.findByRole('article', { name: 'Surah 2, verse 255' })
