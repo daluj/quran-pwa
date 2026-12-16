@@ -7,6 +7,7 @@ import type { Surah } from '../../data/types'
 import { useBookmarks } from '../../db/bookmarks'
 import { db } from '../../db/db'
 import { resolveVerseTarget } from './feed'
+import { GoToVerse } from './GoToVerse'
 import { QuickActions } from './QuickActions'
 import { QuranFeed } from './QuranFeed'
 import { useFeed } from './useFeed'
@@ -40,6 +41,7 @@ export function QuranPage() {
         ref={headerRef}
         title={topSurah ? `Surah ${topSurah.number}` : 'Quran'}
         subtitle={topSurah ? `${topSurah.verseCount} verses` : undefined}
+        actions={<GoToVerse currentSurah={topSurah?.number} />}
       >
         <QuickActions bookmarks={bookmarks} />
       </Header>

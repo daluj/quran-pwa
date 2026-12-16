@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16
+
+- Add a "Go to verse" button in the Quran header (screens narrower than the desktop sidebar) to jump to a surah and verse by number
+
 ## 2026-11-12
 
 - Add a "This week" grid to the Daily tab (Sunday to Saturday, items by days, with counts); the record restarts every Sunday and keeps nothing older

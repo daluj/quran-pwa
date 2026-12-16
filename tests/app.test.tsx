@@ -247,6 +247,21 @@ describe('Quran feed', () => {
     expect((await screen.findByRole('alert')).textContent).toMatch(/Surah 1 has 7 verses/)
   })
 
+  it('goes to a surah and verse from the header dialog, and rejects verses that do not exist', async () => {
+    const router = renderApp('/quran')
+    fireEvent.click(await screen.findByRole('button', { name: 'Go to surah and verse' }))
+    const dialog = await screen.findByRole('dialog', { name: 'Go to verse', hidden: true })
+    await within(dialog).findByRole('option', { name: 'Surah 114', hidden: true })
+    fireEvent.change(within(dialog).getByLabelText('Surah'), { target: { value: '1' } })
+    fireEvent.change(within(dialog).getByLabelText(/^Verse/), { target: { value: '9' } })
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Go' }))
+    expect((await within(dialog).findByRole('alert')).textContent).toMatch(/Surah 1 has 7 verses/)
+
+    fireEvent.change(within(dialog).getByLabelText(/^Verse/), { target: { value: '5' } })
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Go' }))
+    await vi.waitFor(() => expect(router.state.location.pathname).toBe('/quran/1/5'))
+  })
+
   it('remembers the scroll position when switching tabs', async () => {
     const router = renderApp('/quran/2/255')
     await screen.findByRole('article', { name: 'Surah 2, verse 255' })
