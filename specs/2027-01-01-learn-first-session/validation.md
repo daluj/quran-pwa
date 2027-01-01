@@ -2,7 +2,7 @@
 
 ## Automated Tests
 
-- [ ] `npm run lint`, `npm run typecheck` and `npm test` exit 0 (CI, Node 24)
+- [x] `npm run lint`, `npm run typecheck` and `npm test` exit 0 (CI, Node 24)
 
 ### Specific test coverage required
 
