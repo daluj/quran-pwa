@@ -209,3 +209,78 @@ Spec: [2026-11-12-weekly-review](2026-11-12-weekly-review/)
 - [x] Migrate Phase 15 ticks; no backups, no history beyond the week
 - [x] Tests and axe (real-browser checks still to do)
 
+---
+
+## Phase 17: Vocabulary Data
+
+**Goal:** The data to learn the Quran's most frequent words: a ranking of all
+of them and complete entries for the first 50. No visible change. First phase
+of the Learn feature (17 to 22), for personal use.
+Spec: [2027-01-01-vocabulary-data](2027-01-01-vocabulary-data/)
+
+- [ ] Repository private and `mission.md` updated, before any new data is pushed
+- [ ] Word-by-word source confirmed; both sources credited in `data/raw/SOURCES.md`
+- [ ] Tested frequency ranking, aligned with our word numbering
+- [ ] Glosses with evidence for the first 50 units, marked as drafts
+- [ ] Generated `src/data/vocabulary.json`, covered by CI's stale-data check
+
+---
+
+## Phase 18: Learn — First Study Session
+
+**Goal:** Study the first 50 words with spaced repetition, offline, without
+losing progress. Proves scheduling, storage and backups before the curriculum grows.
+
+- [ ] Approve `ts-fsrs` 6 (needs Node 24: update Cloudflare's `NODE_VERSION` and `engines`) and wrap it in one module
+- [ ] "Learn" tab, lazy-loaded, with due and new counts
+- [ ] Session: meet, recognise, recall; then Forgot / Got it, with undo
+- [ ] Cards show the word, its audio, the meaning (labelled when it's a draft) and a verse linked to the feed
+- [ ] Dexie version 5: cards and review log, saved together in one transaction
+- [ ] Progress in backups; restoring an older backup keeps the current progress
+- [ ] Word audio for the 50 words available offline
+- [ ] Replace the placeholder English translation details, since cards show it
+
+---
+
+## Phase 19: Learn — Arabic Script
+
+**Goal:** Learn to read the script from zero, with words unlocking as their
+letters and marks are taught.
+
+- [ ] Eight short lessons: letters, joined forms, vowel marks and Uthmani signs
+- [ ] Reading drills with real, already unlocked words; a check at the end of each lesson
+- [ ] Words unlock in frequency order; "I can already read Arabic" unlocks all
+- [ ] Letters reviewed with the same scheduler
+
+---
+
+## Phase 20: Learn — 300 Core Words
+
+**Goal:** The full core vocabulary: 300 units, 74.5% of the words in the text.
+
+- [ ] Glosses with evidence for units 51 to 300
+- [ ] Cards for the common prefixes and attached pronouns
+- [ ] Known words reviewed in other forms and verses, and by audio only
+- [ ] Similar words and words of the same root introduced days apart
+- [ ] New words pause while too many reviews are due
+
+---
+
+## Phase 21: Learn — Words and Progress
+
+**Goal:** See what you know, honestly.
+
+- [ ] Searchable word list with a page per word; suspend and reset
+- [ ] Share of the text covered and verses whose words are all known, never presented as comprehension
+- [ ] Review forecast; no streaks, points or rewards
+
+---
+
+## Phase 22: Learn — Polish
+
+**Goal:** Reliable enough for daily use.
+
+- [ ] Pace, retention and audio settings, included in backups
+- [ ] Reminder to export a backup when there is unsaved progress
+- [ ] Accessibility, dark mode and keyboard checks on every Learn screen
+- [ ] A week of real use on the owner's phone, offline, without losing progress
