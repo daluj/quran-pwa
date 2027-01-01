@@ -230,6 +230,7 @@ Spec: [2027-01-01-vocabulary-data](2027-01-01-vocabulary-data/)
 
 **Goal:** Study the first 50 words with spaced repetition, offline, without
 losing progress. Proves scheduling, storage and backups before the curriculum grows.
+Spec: [2027-01-01-learn-first-session](2027-01-01-learn-first-session/)
 
 - [ ] Approve `ts-fsrs` 6 (needs Node 24: update Cloudflare's `NODE_VERSION` and `engines`) and wrap it in one module
 - [ ] "Learn" tab, lazy-loaded, with due and new counts
