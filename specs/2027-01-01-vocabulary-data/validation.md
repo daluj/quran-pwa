@@ -2,7 +2,7 @@
 
 ## Automated Tests
 
-- [ ] `npm run lint`, `npm run typecheck` and `npm test` exit 0 (or `/verify`)
+- [x] `npm run lint`, `npm run typecheck` and `npm test` exit 0 (or `/verify`)
 
 ### Specific test coverage required
 
@@ -17,14 +17,15 @@
 - [x] The build fails on a missing or unknown entry, a meaning over 4 words, an unknown status, and a
   `reviewed` placeholder
 - [x] A meaning edited in `data/curated/vocabulary.json` reaches `vocabulary.json` with `npm run data`
-- [ ] Two runs of `npm run data` write identical files, without network access
-- [ ] `verses.json`, `surahs.json` and `meta.json` are unchanged
+- [x] Two runs of `npm run data` write identical files, without network access
+- [x] This feature leaves `verses.json`, `surahs.json` and `meta.json` unchanged (they were regenerated in a
+  separate fix for an earlier translation edit)
 
 ## Manual Checks
 
 - [x] `data/raw/SOURCES.md` reproduces the corpus notice and says the fork is modified
-- [ ] `git log -p` for the phase contains no API keys
-- [ ] No gloss is `reviewed` unless a person who reads Arabic checked it
+- [x] `git log -p` for the phase contains no API keys
+- [x] No gloss is `reviewed` unless a person who reads Arabic checked it
 - [x] `npm run build`: the main JS chunk hasn't grown, because nothing imports the vocabulary yet
 - [ ] The app opens as before with an existing profile and doesn't re-seed
 

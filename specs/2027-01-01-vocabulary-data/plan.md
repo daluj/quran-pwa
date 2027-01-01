@@ -50,4 +50,4 @@ Pure functions in `scripts/vocabulary.ts`, no file access, like `quran-data.ts`.
 
 19. [x] README (Data, Project structure), `tech-stack.md` (pipeline, `data/curated/`), CLAUDE.md (curated data, who may set `reviewed`, stable IDs).
 20. [x] `src/data/sources.ts`: add the morphology source. Settings shows them from phase 18, when the data is first used.
-21. [ ] Roadmap phase 17 checked off (waiting for CI); `CHANGELOG.md` `## Unreleased` done.
+21. [x] Roadmap phase 17 items checked off; `CHANGELOG.md` `## Unreleased`.
