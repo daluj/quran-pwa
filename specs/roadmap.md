@@ -218,7 +218,7 @@ of them and complete entries for the first 50. No visible change. First phase
 of the Learn feature (17 to 22), for personal use.
 Spec: [2027-01-01-vocabulary-data](2027-01-01-vocabulary-data/)
 
-- [ ] Repository private and `mission.md` updated, before any new data is pushed
+- [x] `mission.md` updated to personal use
 - [ ] Word-by-word source confirmed; both sources credited in `data/raw/SOURCES.md`
 - [ ] Tested frequency ranking, aligned with our word numbering
 - [ ] Glosses with evidence for the first 50 units, marked as drafts

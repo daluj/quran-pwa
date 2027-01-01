@@ -2,8 +2,8 @@
 
 ## Group 1: Before any data
 
-1. [ ] **Owner:** make the GitHub repository private (and check how the deployed
-   site is accessed). Don't push groups 2 to 5 before this.
+1. [x] **Owner:** decide the repository's visibility. Decided: it stays public
+   (see `requirements.md`).
 2. [x] **Owner approves the wording**, then update `specs/mission.md`: Primary
    Audience becomes the owner's personal use, with public release out of scope
    while licences are unconfirmed. Align the intro, README and the
@@ -14,7 +14,10 @@
 
 ## Group 2: Raw data
 
-4. [ ] Add `data/raw/quran-morphology.txt` (pinned commit) and check its SHA-256.
+Task 3 is waiting for permission, so tasks 5 and 11 to 17 are blocked. The
+owner asked on 2027-01-01 to go on with the rest.
+
+4. [x] Add `data/raw/quran-morphology.txt` (pinned commit) and check its SHA-256.
 5. [ ] Add the word-by-word JSON, unmodified, with its SHA-256.
 6. [ ] Credit both in `data/raw/SOURCES.md`.
 
@@ -22,11 +25,12 @@
 
 Pure functions in `scripts/vocabulary.ts`, no file access, like `quran-data.ts`.
 
-7. [ ] Parse and validate the morphology (malformed rows fail the build).
-8. [ ] Ranking rules 1 to 5 and coverage (rule 6).
+7. [x] Parse and validate the morphology (malformed rows fail the build).
+8. [x] Ranking rules 1 to 5 and coverage (rule 6).
 9. [ ] Alignment check against `splitWords` for both raw files. Any mismatch
    outside the exceptions list fails the build and names the verse.
-10. [ ] Splits, then anchors and examples.
+   Done for the morphology; the word-by-word file is pending.
+10. [x] Splits, then anchors and examples.
 
 ## Group 4: Glosses
 

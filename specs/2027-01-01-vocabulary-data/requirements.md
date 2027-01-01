@@ -20,7 +20,7 @@ Fields of one generated entry:
 
 | Field | Meaning |
 | --- | --- |
-| `id` | Stable ID (`N:<lemma>`, plus a suffix for splits). Never derived from rank, never reused |
+| `id` | Stable ID (`<pos>:<lemma>`, plus `#<suffix>` for splits). Never derived from rank, never reused |
 | `rank`, `count` | Position of the parent unit; occurrences of this entry |
 | `lemma`, `pos`, `root` | From the morphology; `root` is optional |
 | `gloss` | `primary` (1 to 4 words), up to two `senses`, `status`: `draft`, `needs-review` or `reviewed` |
@@ -78,6 +78,9 @@ happens before splitting; each new entry keeps its parent's rank and has its own
 | Relative (8, 1,468) | masculine 304, feminine 68, masculine plural 1,080 | 16 dual and feminine plural |
 | Demonstrative (11, 1,058) | this: masculine 226, feminine 47, plural 46; that: masculine 479, feminine 43, plural 206 | 11 bare and dual |
 
+"This" has the attention prefix (`ATT`); "that" has no `ATT` but a distance or
+address suffix (`DIST`, `ADDR`). Forms with neither are bare.
+
 The top 50 units therefore give **57 entries**.
 
 ## Decisions
@@ -93,10 +96,14 @@ The top 50 units therefore give **57 entries**.
   weight and conflicting evidence are `needs-review`. The owner doesn't read
   Arabic yet, so an outside reader is needed. Later phases label unreviewed
   meanings "Draft meaning".
-- **Learn is for personal use, always** (owner). The corpus is GPL, its site
-  excludes commercial use, and the terms of the word-by-word data and audio are
-  not confirmed. The GitHub repository was **public** on 2027-01-01, so it must
-  become private before any of this data is pushed (plan, group 1).
+- **Learn is for personal use, always** (owner). The corpus is GPL, its terms
+  say the file may not be changed, and the terms of the audio are not confirmed.
+- **The repository stays public** (owner, 2027-01-01, replacing the earlier
+  decision to make it private first). Pushing the morphology there redistributes
+  it, whatever the intended use. Its copyright notice is reproduced in
+  `data/raw/SOURCES.md`, which also says the fork is a modified version.
+- **Nothing that needs permission is committed.** The word-by-word translation
+  stays out until its rights holder agrees.
 - **The corrected fork of the corpus**, not the original v0.4: it fixes lemmas
   and uses Arabic instead of Buckwalter. Its lemma changes affect the ranking, so the commit is pinned.
 - **Part of `npm run data`**, so CI's stale-data check also covers it. The build
@@ -108,7 +115,8 @@ The top 50 units therefore give **57 entries**.
   verse, ties broken by reference. Word audio pronounces the form in the verse,
   not the dictionary form, so text and audio must share one reference.
 - **Examples:** whole verses of at most 25 words, preferring different written
-  forms, then the fewest units ranked below 50, then the shortest verse. Every top-50 unit has at least 142 eligible verses.
+  forms, then the fewest unit occurrences ranked below 50, then the shortest verse,
+  then the reference. Every top-50 unit has at least 142 eligible verses.
 - **No new dependencies.** Use the JSON export, not SQLite.
 
 ## Context
@@ -119,7 +127,8 @@ The top 50 units therefore give **57 entries**.
 - [tech-stack.md](../tech-stack.md); data pipeline in `scripts/build-quran-data.ts` and `scripts/quran-data.ts`.
 - `src/lib/words.ts` (`splitWords`) already defines word numbering. Compared with
   the morphology: 6,232 of 6,236 verses have the same word count and identical
-  consonants. The other four (2:181, 8:6, 13:37, 37:130) are already in the exceptions list.
+  consonants (comparing plain letters only: no vowel marks, hamzas or small
+  signs, and without the ى that only carries a dagger alif). The other four (2:181, 8:6, 13:37, 37:130) are already in the exceptions list.
 
 ### Sources
 

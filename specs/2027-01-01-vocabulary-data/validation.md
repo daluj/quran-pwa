@@ -6,14 +6,14 @@
 
 ### Specific test coverage required
 
-- [ ] The raw morphology file matches the pinned SHA-256
-- [ ] 77,429 words, 6,236 verses, 4,781 units and 76,052 counted segments
-- [ ] Words covered by the top 50, 100, 300 and 500 are exactly 37,604, 45,402, 57,707 and 63,175
-- [ ] The independent pronoun "he" is rank 20 with 481 occurrences; the attached pronoun in "for him" produces no unit
-- [ ] A tie in count gives the same order on every run
-- [ ] Word counts match `splitWords` in every verse outside `word-audio-exceptions.json`; a made-up mismatch fails and names the verse
+- [x] The raw morphology file matches the pinned SHA-256
+- [x] 77,429 words, 6,236 verses, 4,781 units and 76,052 counted segments
+- [x] Words covered by the top 50, 100, 300 and 500 are exactly 37,604, 45,402, 57,707 and 63,175
+- [x] The independent pronoun "he" is rank 20 with 481 occurrences; the attached pronoun in "for him" produces no unit
+- [x] A tie in count gives the same order on every run
+- [x] Word counts match `splitWords` in every verse outside `word-audio-exceptions.json`; a made-up mismatch fails and names the verse
 - [ ] The splits give the counts in `requirements.md`, and the output has 57 entries with unique IDs
-- [ ] Every anchor and example points to an existing word that contains that entry; none is in the six exception verses; examples have at most 25 words
+- [x] Every anchor and example points to an existing word that contains that entry; none is in the six exception verses; examples have at most 25 words
 - [ ] Every sense has evidence, and each evidence reference contains that entry
 - [ ] The build fails on a missing gloss and on an unknown status
 - [ ] Two runs of `npm run data` write identical files, without network access
@@ -21,7 +21,7 @@
 
 ## Manual Checks
 
-- [ ] The repository is private on GitHub (open it in a private browser window: it must show 404)
+- [x] `data/raw/SOURCES.md` reproduces the corpus notice and says the fork is modified
 - [ ] `git log -p` for the phase contains no API keys
 - [ ] Read all 57 rows of `vocabulary-review.md`: meanings are short and agree with the example translations
 - [ ] No gloss is `reviewed` unless a person who reads Arabic checked it
