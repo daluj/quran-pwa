@@ -109,13 +109,13 @@
   so. Both translations are precached (~0.9 MB more).
 - **Translation source:** the English translation's name, translator and
   license are placeholders (`data/raw/SOURCES.md`, `src/data/sources.ts`).
-  Per the mission, this must be resolved before a public release.
+  Public release is out of scope while it is unresolved (see the mission).
 - **Formatter:** no Prettier; style is kept by hand and review.
 - **`package.json` engines** says `>=20`, but Vite 8 needs 20.19+ or 22.12+.
 - **Bundle size:** the main JS chunk is ~520 KB (164 KB gzipped) and Vite
   warns above 500 KB; routes could be code-split if load time matters.
 - **Word audio license:** the Quran.com CDN states no license for the word
-  audio; confirm the terms before a public release (`data/raw/SOURCES.md`).
+  audio, so public release stays out of scope (`data/raw/SOURCES.md`).
   The audio is also a third-party request (the CDN sees the user's IP).
 - **Untested:** installing on real iOS and Android devices; Lighthouse (no
   local Chrome, and Lighthouse 12+ has no PWA category).

@@ -4,7 +4,7 @@
 
 1. [ ] **Owner:** make the GitHub repository private (and check how the deployed
    site is accessed). Don't push groups 2 to 5 before this.
-2. [ ] **Owner approves the wording**, then update `specs/mission.md`: Primary
+2. [x] **Owner approves the wording**, then update `specs/mission.md`: Primary
    Audience becomes the owner's personal use, with public release out of scope
    while licences are unconfirmed. Align the intro, README and the
    "before a public release" notes in `tech-stack.md`.

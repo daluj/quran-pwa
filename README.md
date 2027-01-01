@@ -1,6 +1,8 @@
 # Quran PWA
 
-An offline-first Progressive Web App for reading the Quran, saving verses into
+An offline-first Progressive Web App, built for its owner's personal use (a
+public release is out of scope while the licences of the data and audio are
+unconfirmed), for reading the Quran, saving verses into
 personal collections, and organizing verses used in prayer (du'a) by topic. The
 layout follows the feed / lists / explore patterns of X.com, with its own
 branding.
