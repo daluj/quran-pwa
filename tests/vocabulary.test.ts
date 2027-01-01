@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
+  addGlosses,
   buildEntries,
   checkAlignment,
   coveredWords,
@@ -108,5 +109,38 @@ describe('buildEntries', () => {
 
   it('is deterministic', () => {
     expect(buildEntries(words, verses, exceptions, 50)).toEqual(entries)
+  })
+})
+
+describe('addGlosses', () => {
+  const two = entries.slice(0, 2)
+  const line = (id: string, change: object = {}) => ({ id, gloss: 'TODO', senses: [], status: 'draft', ...change })
+  const add = (...lines: object[]) => addGlosses(two, JSON.stringify(lines))
+
+  it('puts the meaning written in the curated file on its entry', () => {
+    const [first] = add(line(two[0]!.id, { gloss: 'from', senses: ['of'] }), line(two[1]!.id))
+    expect(first!.gloss).toEqual({ primary: 'from', senses: ['of'], status: 'draft' })
+  })
+
+  it('rejects a missing, unknown or repeated entry', () => {
+    const [a, b] = [two[0]!.id, two[1]!.id]
+    expect(() => add(line(a))).toThrow(/no meaning line/)
+    expect(() => add(line(a), line(b), line('N:nope'))).toThrow(/no such entry/)
+    expect(() => add(line(a), line(a), line(b))).toThrow(/listed twice/)
+  })
+
+  it.each([
+    [{ gloss: '' }, /1 to 4 words/],
+    [{ gloss: 'one two three four five' }, /1 to 4 words/],
+    [{ senses: ['a', 'b', 'c'] }, /up to 2/],
+    [{ status: 'done' }, /unknown "status"/],
+    [{ status: 'reviewed' }, /placeholder/],
+  ])('rejects %o', (change, message) => {
+    expect(() => add(line(two[0]!.id, change), line(two[1]!.id))).toThrow(message)
+  })
+
+  it('accepts the committed file', () => {
+    const curated = readFileSync(join(import.meta.dirname, '..', 'data', 'curated', 'vocabulary.json'), 'utf8')
+    expect(addGlosses(entries, curated)).toHaveLength(57)
   })
 })

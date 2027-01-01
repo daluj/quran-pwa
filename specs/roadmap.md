@@ -219,10 +219,10 @@ of the Learn feature (17 to 22), for personal use.
 Spec: [2027-01-01-vocabulary-data](2027-01-01-vocabulary-data/)
 
 - [x] `mission.md` updated to personal use
-- [ ] Word-by-word source confirmed; both sources credited in `data/raw/SOURCES.md`
-- [ ] Tested frequency ranking, aligned with our word numbering
-- [ ] Glosses with evidence for the first 50 units, marked as drafts
-- [ ] Generated `src/data/vocabulary.json`, covered by CI's stale-data check
+- [x] Morphology credited in `data/raw/SOURCES.md` (no word-by-word translation: it needs permission)
+- [x] Tested frequency ranking, aligned with our word numbering
+- [x] Editable placeholder meanings for the first 50 units
+- [x] Generated `src/data/vocabulary.json`, covered by CI's stale-data check
 
 ---
 
@@ -258,7 +258,7 @@ letters and marks are taught.
 
 **Goal:** The full core vocabulary: 300 units, 74.5% of the words in the text.
 
-- [ ] Glosses with evidence for units 51 to 300
+- [ ] Meanings for units 51 to 300
 - [ ] Cards for the common prefixes and attached pronouns
 - [ ] Known words reviewed in other forms and verses, and by audio only
 - [ ] Similar words and words of the same root introduced days apart

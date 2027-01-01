@@ -12,10 +12,11 @@
 - [x] The independent pronoun "he" is rank 20 with 481 occurrences; the attached pronoun in "for him" produces no unit
 - [x] A tie in count gives the same order on every run
 - [x] Word counts match `splitWords` in every verse outside `word-audio-exceptions.json`; a made-up mismatch fails and names the verse
-- [ ] The splits give the counts in `requirements.md`, and the output has 57 entries with unique IDs
+- [x] The splits give the counts in `requirements.md`, and the output has 57 entries with unique IDs
 - [x] Every anchor and example points to an existing word that contains that entry; none is in the six exception verses; examples have at most 25 words
-- [ ] Every sense has evidence, and each evidence reference contains that entry
-- [ ] The build fails on a missing gloss and on an unknown status
+- [x] The build fails on a missing or unknown entry, a meaning over 4 words, an unknown status, and a
+  `reviewed` placeholder
+- [x] A meaning edited in `data/curated/vocabulary.json` reaches `vocabulary.json` with `npm run data`
 - [ ] Two runs of `npm run data` write identical files, without network access
 - [ ] `verses.json`, `surahs.json` and `meta.json` are unchanged
 
@@ -23,9 +24,8 @@
 
 - [x] `data/raw/SOURCES.md` reproduces the corpus notice and says the fork is modified
 - [ ] `git log -p` for the phase contains no API keys
-- [ ] Read all 57 rows of `vocabulary-review.md`: meanings are short and agree with the example translations
 - [ ] No gloss is `reviewed` unless a person who reads Arabic checked it
-- [ ] `npm run build`: the main JS chunk hasn't grown, because nothing imports the vocabulary yet
+- [x] `npm run build`: the main JS chunk hasn't grown, because nothing imports the vocabulary yet
 - [ ] The app opens as before with an existing profile and doesn't re-seed
 
 ## Definition of Done

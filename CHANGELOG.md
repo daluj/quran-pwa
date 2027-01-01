@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Prepare the data for a future Learn tab: a frequency ranking of every Quran word and 57 entries for the 50 most frequent, with meanings left as placeholders to edit in `data/curated/vocabulary.json` (nothing visible changes in the app)
+- Make the project's mission personal use only
+
 ## 2026-12-16
 
 - Add a search button in the Quran header (screens narrower than the desktop sidebar) with the same box as the sidebar: type a reference like 2:255 to jump to the verse, or any text to search

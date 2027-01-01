@@ -20,4 +20,4 @@ jobs:
       - name: Build (also fails if the Quran data doesn't validate)
         run: npm run build
       - name: Check generated data is committed
-        run: git diff --exit-code -- src/data
+        run: git diff --exit-code -- src/data data/curated

@@ -67,6 +67,9 @@
 - `scripts/verify-word-audio.ts` (`npm run verify:word-audio`, by hand) lists
   the verses whose word count differs from the audio CDN's in
   `src/data/word-audio-exceptions.json`; they get no word audio
+- Vocabulary: `data/raw/quran-morphology.txt` + the hand-written `data/curated/vocabulary.json` →
+  pure logic in `scripts/vocabulary.ts` → `src/data/vocabulary.json` (not yet imported by the app) and
+  `data/curated/vocabulary-review.md`
 - Runs before every production build; fails loudly on invalid data
 - The data version is a content hash; a new hash re-seeds verses and surahs
   on next launch without touching user tables
