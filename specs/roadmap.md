@@ -232,14 +232,14 @@ Spec: [2027-01-01-vocabulary-data](2027-01-01-vocabulary-data/)
 losing progress. Proves scheduling, storage and backups before the curriculum grows.
 Spec: [2027-01-01-learn-first-session](2027-01-01-learn-first-session/)
 
-- [ ] Approve `ts-fsrs` 6 (needs Node 24: update Cloudflare's `NODE_VERSION` and `engines`) and wrap it in one module
-- [ ] "Learn" tab, lazy-loaded, with due and new counts
-- [ ] Session: meet, recognise, recall; then Forgot / Got it, with undo
-- [ ] Cards show the word, its audio, the meaning (labelled when it's a draft) and a verse linked to the feed
-- [ ] Dexie version 5: cards and review log, saved together in one transaction
-- [ ] Progress in backups; restoring an older backup keeps the current progress
-- [ ] Word audio for the 50 words available offline
-- [ ] Replace the placeholder English translation details, since cards show it
+- [x] Approve `ts-fsrs` 6 (needs Node 24: update Cloudflare's `NODE_VERSION` and `engines`) and wrap it in one module
+- [x] "Learn" tab, lazy-loaded, with due and new counts
+- [x] Session: meet, recognise, recall; then Forgot / Got it, with undo
+- [x] Cards show the word, its audio, the meaning (labelled when it's a draft) and a verse linked to the feed
+- [x] Dexie version 5: cards and review log, saved together in one transaction
+- [x] Progress in backups; restoring an older backup keeps the current progress
+- [x] Word audio for the 50 words available offline
+- [x] Replace the placeholder English translation details with "unknown source" (origin still to find)
 
 ---
 

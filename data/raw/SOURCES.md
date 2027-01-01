@@ -50,13 +50,13 @@ Files in this folder are imported as-is and never edited by hand.
 
 ## English translation — `en.translation.txt`
 
-> **TODO — placeholder data.** Replace with the real details before relying on
-> this translation being redistributable.
+> **Source unknown.** The owner doesn't know where this file came from (asked on
+> 2027-01-01), so it has no confirmed licence. Finding it or replacing it is pending.
 
-- **Name:** Example English Translation (placeholder)
-- **Translator:** Unknown Translator (placeholder)
-- **Source:** https://example.com (placeholder)
-- **License:** Unknown (placeholder)
+- **Name:** unknown
+- **Translator:** unknown
+- **Source:** unknown
+- **License:** unknown
 - **Format:** "Text (with aya numbers)" — `surah|ayah|text`, one verse per line
 
 ## Word audio — `https://audio.qurancdn.com/wbw/`

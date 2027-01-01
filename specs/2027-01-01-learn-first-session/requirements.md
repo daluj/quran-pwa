@@ -35,7 +35,12 @@ offline, with progress that survives updates and moves with a backup.
   used only through `src/features/learn/scheduler.ts`. It requires Node 24:
   `engines` is updated, and the owner sets `NODE_VERSION=24` in Cloudflare
   Pages before merging.
-- **Two ratings:** Forgot = FSRS `Again`, Got it = `Good`. Library defaults otherwise.
+- **Two ratings:** Forgot = FSRS `Again`, Got it = `Good`.
+- **The FSRS-6 model, not the library's default FSRS-7**, with learning steps of
+  1 and 10 minutes. With the default a new word's first "Got it" put it away for
+  almost 5 days; with FSRS-6 it returns after 10 minutes, then 2 days.
+- **Learning cards can come back early.** When nothing else is left, one due
+  within 20 minutes is shown, so the session doesn't end with it pending.
 - **Nothing is saved until the first recall rating**, so leaving during meet or
   recognise leaves the word new.
 - **Recognise needs 4 different written meanings** (the answer and 3 others).

@@ -1,4 +1,4 @@
-import { BookOpen, Compass, HandHeart, ListChecks, type LucideIcon } from 'lucide-react'
+import { BookOpen, Compass, GraduationCap, HandHeart, ListChecks, type LucideIcon } from 'lucide-react'
 
 export interface NavItem {
   to: string
@@ -11,6 +11,7 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/prayers', label: 'Prayers', icon: HandHeart },
   { to: '/daily', label: 'Daily', icon: ListChecks },
   { to: '/explore', label: 'Explore', icon: Compass },
+  { to: '/learn', label: 'Learn', icon: GraduationCap },
 ]
 
 /** Title shown in the header for the current path. */

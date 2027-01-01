@@ -5,8 +5,7 @@
 - **TypeScript 6** — strict mode (`noUncheckedIndexedAccess` on), checked with
   `tsc -b` across two projects: `tsconfig.app.json` (app) and
   `tsconfig.node.json` (build config, scripts, tests)
-- **Node.js 20.19+ or 22+** — needed by Vite 8 for development and builds;
-  CI uses Node 24
+- **Node.js 24+** — needed by `ts-fsrs` 6; CI uses Node 24 (`.nvmrc`)
 - **tsx** — runs the TypeScript data build script
 
 ## Frontend
@@ -14,10 +13,12 @@
 - **React 19** with **Vite 8** — a client-side single-page app, no server
   rendering and no backend
 - **React Router 8** — routes in `src/app/router.tsx`: `/quran/:surah?/:ayah?`,
-  `/prayers`, `/prayers/:listId`, `/daily`, `/explore`, `/explore/collections/:listId`,
+  `/prayers`, `/prayers/:listId`, `/daily`, `/learn` (lazy-loaded), `/explore`, `/explore/collections/:listId`,
   `/settings`; unknown paths redirect to `/quran`
 - **@tanstack/react-virtual** — window-scrolled virtualization of the
   6,350-row Quran feed (6,236 verses + 114 surah headers)
+- **ts-fsrs 6** (MIT) — spaced repetition for Learn, FSRS-6 model; used only through
+  `src/features/learn/scheduler.ts`
 - **lucide-react** — icons
 - **Tailwind CSS 4** (`@tailwindcss/vite`) — utility styling; theme tokens are
   CSS variables in `src/styles/index.css`, switched by `data-theme` on `<html>`
@@ -52,6 +53,8 @@
   - Daily checklist: `dailyTicks` (schema version 4): one row per item per day ticked,
     key `[date+itemId]`; only the current Sunday-to-Saturday week is kept (older rows
     are deleted when the Daily page opens or the day changes); not part of backups
+  - Learn (schema version 5): `learnCards` (one per studied word) and `learnLog` (every rating),
+    written in one transaction; part of backups
   - Internal: `meta` (data version, defaults seeded)
 - `navigator.storage.persist()` is requested on startup
 - Backups are JSON files (`src/db/backup.ts`), validated before restore
@@ -68,7 +71,7 @@
   the verses whose word count differs from the audio CDN's in
   `src/data/word-audio-exceptions.json`; they get no word audio
 - Vocabulary: `data/raw/quran-morphology.txt` + the hand-written `data/curated/vocabulary.json` →
-  pure logic in `scripts/vocabulary.ts` → `src/data/vocabulary.json` (not yet imported by the app) and
+  pure logic in `scripts/vocabulary.ts` → `src/data/vocabulary.json` (loaded with the Learn tab) and
   `data/curated/vocabulary-review.md`
 - Runs before every production build; fails loudly on invalid data
 - The data version is a content hash; a new hash re-seeds verses and surahs
@@ -103,7 +106,7 @@
 ## Hosting
 
 - Static hosting; target is **Cloudflare Pages** (build `npm run build`, output
-  `dist`, `NODE_VERSION=22`). Unknown paths must serve `index.html`.
+  `dist`, `NODE_VERSION=24`). Unknown paths must serve `index.html`.
 
 ## Gaps / Future Considerations
 
@@ -114,7 +117,6 @@
   license are placeholders (`data/raw/SOURCES.md`, `src/data/sources.ts`).
   Public release is out of scope while it is unresolved (see the mission).
 - **Formatter:** no Prettier; style is kept by hand and review.
-- **`package.json` engines** says `>=20`, but Vite 8 needs 20.19+ or 22.12+.
 - **Bundle size:** the main JS chunk is ~520 KB (164 KB gzipped) and Vite
   warns above 500 KB; routes could be code-split if load time matters.
 - **Word audio license:** the Quran.com CDN states no license for the word

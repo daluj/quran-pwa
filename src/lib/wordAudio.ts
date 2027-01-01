@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { LEARN_CACHE } from './learnAudio'
 import { OFFLINE_CACHE } from './wordAudioPlan'
 import { wordAudioUrl } from './words'
 
@@ -57,8 +58,10 @@ function releaseObjectUrl() {
 /** A downloaded word if there is one, otherwise the network (and the on-demand cache). */
 async function fetchWord(url: string): Promise<Response> {
   try {
-    const saved = typeof caches === 'undefined' ? undefined : await caches.match(url, { cacheName: OFFLINE_CACHE })
-    if (saved) return saved
+    for (const cacheName of typeof caches === 'undefined' ? [] : [OFFLINE_CACHE, LEARN_CACHE]) {
+      const saved = await caches.match(url, { cacheName })
+      if (saved) return saved
+    }
   } catch {
     // Cache Storage unavailable: use the network.
   }

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a Learn tab: study the most frequent words with spaced repetition (at most 5 new a day), with audio, an example verse, undo, offline use and progress in backups
+- Credit the English translation as "unknown source" instead of made-up example details
 - Prepare the data for a future Learn tab: a frequency ranking of every Quran word and 57 entries for the 50 most frequent, with meanings left as placeholders to edit in `data/curated/vocabulary.json` (nothing visible changes in the app)
 - Make the project's mission personal use only
 

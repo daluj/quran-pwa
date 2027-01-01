@@ -28,6 +28,8 @@ stack, roadmap and a spec for every feature (see
 - **Daily:** a checklist of today's five items (three prayers, two moments with
   the Quran); it resets at local midnight, and a "This week" grid (Sunday to Saturday)
   shows how the week went. Older weeks are deleted.
+- **Learn:** study the most frequent words with spaced repetition (FSRS), at most 5 new a day: the word
+  with its audio, a meaning and a verse that uses it. Works offline; progress is part of backups.
 - **Prayers:** prayer topics holding verses that can be reordered, removed or
   opened in the Quran. Seven topics come with verses (Forgiveness, Guidance,
   Protection, Gratitude, Patience, Provisions, Knowledge); all can be renamed
@@ -47,7 +49,7 @@ Tailwind CSS, React Router, `@tanstack/react-virtual`, Vitest.
 
 ## Getting started
 
-Requires Node.js 20.19+ or 22+.
+Requires Node.js 24 or later (the spaced-repetition library needs it).
 
 ```bash
 npm install
@@ -82,7 +84,7 @@ It's a static site. On Cloudflare Pages (or any static host):
 | ---------------------- | --------------- |
 | Build command          | `npm run build` |
 | Build output directory | `dist`          |
-| Node version           | 22 (`NODE_VERSION=22` on Cloudflare Pages) |
+| Node version           | 24 (`NODE_VERSION=24` on Cloudflare Pages) |
 
 Unknown paths must serve `index.html` (single-page app). Cloudflare Pages does
 this automatically when the output has no `404.html`.
@@ -135,8 +137,8 @@ the next launch without touching user data.
 
 ### Word meanings
 
-The 50 most frequent words (57 entries) are prepared for a future Learn tab; nothing in the app shows
-them yet. Their meanings are placeholders. To fill them in:
+The Learn tab teaches the 50 most frequent words (57 entries). Their meanings are placeholders
+until written by hand. To fill them in:
 
 1. Open `data/curated/vocabulary-review.md` to see each word and some verses that use it.
 2. In `data/curated/vocabulary.json`, find the line with the same ID and replace `TODO`

@@ -11,6 +11,7 @@ import { routes } from '../src/app/router'
 import { db } from '../src/db/db'
 import { SettingsProvider } from '../src/db/SettingsProvider'
 import { addVerse, createList, getListItems } from '../src/db/lists'
+import { VOCABULARY } from '../src/features/learn/vocabulary'
 import { ThemeProvider } from '../src/theme/ThemeProvider'
 
 const versesJson = readFileSync(join(import.meta.dirname, '..', 'src', 'data', 'verses.json'), 'utf8')
@@ -84,6 +85,8 @@ afterEach(async () => {
   cleanup()
   await db.bookmarks.clear()
   await db.dailyTicks.clear()
+  await db.learnCards.clear()
+  await db.learnLog.clear()
   scrollY = 0
 })
 
@@ -572,6 +575,7 @@ describe('Settings', () => {
     await addVerse(mercy.id, '39:53')
 
     let exported = ''
+    const RealURL = URL
     vi.stubGlobal('URL', {
       ...URL,
       createObjectURL: (blob: Blob) => {
@@ -588,7 +592,7 @@ describe('Settings', () => {
     expect(click).toHaveBeenCalled()
     expect(await screen.findByText(/Exported \d+ lists/)).toBeTruthy()
     click.mockRestore()
-    vi.stubGlobal('URL', URL)
+    vi.stubGlobal('URL', RealURL)
 
     // Change things, then restore the export.
     await db.listItems.where('listId').equals(mercy.id).delete()
@@ -720,5 +724,67 @@ describe('accessibility (axe)', () => {
     await screen.findAllByText(new RegExp(ready))
     const { violations } = await runAxe()
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([])
+  })
+})
+
+describe('learn', () => {
+  async function expectNoViolations() {
+    // As above: jsdom shows both navigations.
+    const { violations } = await axe.run({ exclude: [['nav.fixed']] }, { rules: { 'color-contrast': { enabled: false } } })
+    expect(violations.map((v) => v.id)).toEqual([])
+  }
+  const count = (label: string) => screen.getByText(label, { selector: 'dt' }).nextElementSibling!.textContent
+  const click = async (name: string) => fireEvent.click(await screen.findByRole('button', { name }, { timeout: 5000 }))
+
+  it('studies a new word, updates the counts and undoes the answer', async () => {
+    renderApp('/learn')
+    await screen.findByRole('button', { name: 'Start' }, { timeout: 5000 })
+    expect([count('Due'), count('New')]).toEqual(['0', '5'])
+    await expectNoViolations()
+
+    await click('Start')
+    expect(await screen.findByRole('heading', { name: 'Meet a new word' })).toBeTruthy()
+    expect(screen.getByText('No meaning yet')).toBeTruthy()
+    await expectNoViolations()
+    // No meanings are written yet, so there is nothing to recognise.
+    await click('Continue')
+    expect(screen.getByRole('heading', { name: 'Do you remember it?' })).toBeTruthy()
+    await click('Show meaning')
+    expect(screen.getByRole('link', { name: /^Open \d+:\d+ in Quran$/ })).toBeTruthy()
+    await expectNoViolations()
+
+    await click('Got it')
+    await vi.waitFor(async () => expect(await db.learnCards.count()).toBe(1))
+    await click('Stop')
+    await vi.waitFor(() => expect(count('New')).toBe('4'))
+
+    await click('Undo last answer')
+    await vi.waitFor(async () => expect(await db.learnCards.count()).toBe(0))
+    expect(await screen.findByRole('heading', { name: 'Do you remember it?' })).toBeTruthy()
+  })
+
+  it('asks for the meaning once four are written', async () => {
+    const before = VOCABULARY.slice(0, 4).map((e) => e.gloss)
+    ;['from', 'God', 'no', 'in'].forEach((primary, i) => {
+      VOCABULARY[i]!.gloss = { primary, senses: [], status: 'draft' }
+    })
+    try {
+      renderApp('/learn')
+      await click('Start')
+      expect(await screen.findByText('Draft meaning')).toBeTruthy()
+      await click('Continue')
+      expect(screen.getByRole('heading', { name: 'Which meaning is it?' })).toBeTruthy()
+      await expectNoViolations()
+      await click('God')
+      expect(screen.getByText('Not quite: it means “from”')).toBeTruthy()
+      await click('Continue')
+      expect(screen.getByRole('heading', { name: 'Do you remember it?' })).toBeTruthy()
+      // Nothing is saved until the word is rated.
+      expect(await db.learnCards.count()).toBe(0)
+    } finally {
+      before.forEach((gloss, i) => {
+        VOCABULARY[i]!.gloss = gloss
+      })
+    }
   })
 })
