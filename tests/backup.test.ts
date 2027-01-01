@@ -65,7 +65,7 @@ describe('backup', () => {
     await sampleData()
     const backup = await createBackup(db, new Date('2026-10-17T10:00:00Z'))
     expect(backup).toMatchObject({ app: BACKUP_APP, format: 1, exportedAt: '2026-10-17T10:00:00.000Z' })
-    expect(summarizeBackup(backup)).toEqual({ prayer: 6, collection: 1, verses: 3, bookmarks: 1, wordAudioSurahs: 0 })
+    expect(summarizeBackup(backup)).toEqual({ prayer: 6, collection: 1, verses: 3, bookmarks: 1, wordAudioSurahs: 0, learnWords: 0 })
     expect(backup.settings).toEqual({ theme: 'dark', translationLanguage: 'en', showTranslation: true, englishOnly: false, readingMode: false, arabicFontSize: 34 })
   })
 

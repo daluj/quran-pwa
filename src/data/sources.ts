@@ -18,12 +18,12 @@ export const SOURCES = {
     note: 'Played from audio.qurancdn.com; words you have played are kept for offline use.',
   },
   translations: {
-    // TODO: placeholder until the translation's details are confirmed.
+    // The file's origin isn't recorded (data/raw/SOURCES.md): say so rather than guess.
     en: {
-      name: 'Example English Translation (placeholder)',
-      translator: 'Unknown Translator (placeholder)',
-      license: 'Unknown (placeholder)',
-      note: undefined as string | undefined,
+      name: 'English translation',
+      translator: 'Unknown translator',
+      license: 'Unknown license',
+      note: 'The source of this translation is not recorded.' as string | undefined,
     },
     es: {
       name: 'Spanish (Spain) translation',

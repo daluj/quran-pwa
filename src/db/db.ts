@@ -48,6 +48,43 @@ export interface DailyTick {
   itemId: string
 }
 
+/** The scheduler's memory of one word, with dates as epoch milliseconds so it fits in a backup. */
+export interface CardMemory {
+  cardId: string | number
+  stability: number
+  /** Only some of the scheduler's models have it. */
+  stabilityFast?: number
+  difficulty: number
+  state: number
+  scheduleStatus: string
+  lastReviewAt: number | null
+  reps: number
+  lapses: number
+  scheduledDays: number
+  learningStep: number
+}
+
+/** A Learn word that has been studied; words without a row are still new. */
+export interface LearnCard {
+  /** The stable ID of a vocabulary entry. */
+  entryId: string
+  due: number
+  memory: CardMemory
+}
+
+export type LearnRating = 'forgot' | 'good'
+
+export interface LearnLogRow {
+  n?: number
+  entryId: string
+  rating: LearnRating
+  /** Local calendar date, `YYYY-MM-DD`. */
+  date: string
+  reviewedAt: number
+  /** The word's first rating: what counts towards the new words of the day. */
+  first: boolean
+}
+
 export type ThemePreference = 'system' | 'light' | 'dark'
 
 export interface Settings {
@@ -97,6 +134,8 @@ export class QuranDB extends Dexie {
   meta!: EntityTable<MetaRow, 'key'>
   wordAudioDownloads!: EntityTable<WordAudioDownload, 'surah'>
   dailyTicks!: Table<DailyTick, [string, string]>
+  learnCards!: EntityTable<LearnCard, 'entryId'>
+  learnLog!: Table<LearnLogRow, number>
 
   constructor(name = 'quran-pwa') {
     super(name)
@@ -120,6 +159,8 @@ export class QuranDB extends Dexie {
         const old = await tx.table<{ itemId: string; date: string }>('dailyChecks').toArray()
         await tx.table('dailyTicks').bulkPut(old.map(({ date, itemId }) => ({ date, itemId })))
       })
+    // Adds the Learn progress: one card per studied word and a log of every rating.
+    this.version(5).stores({ learnCards: '&entryId', learnLog: '++n, date' })
   }
 }
 

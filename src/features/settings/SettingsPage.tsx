@@ -263,7 +263,7 @@ function DataSection() {
   return (
     <Section title="Your data">
       <p className="text-[15px] text-muted">
-        Prayer topics, collections, bookmarks and settings are stored only on this device. Export a backup to keep
+        Prayer topics, collections, bookmarks, settings and Learn progress are stored only on this device. Export a backup to keep
         them safe or move them to another device.
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -330,8 +330,11 @@ function DataSection() {
               {summary.wordAudioSurahs > 0 && (
                 <li>{summary.wordAudioSurahs} surahs of word audio to download again (the audio isn’t in the file)</li>
               )}
+              {summary.learnWords !== undefined && <li>{summary.learnWords} words studied in Learn</li>}
             </ul>
-            <p className="font-bold">It will replace all your current topics, collections, bookmarks and settings.</p>
+            <p className="font-bold">
+              It will replace all your current topics, collections, bookmarks{summary.learnWords === undefined ? ' and settings' : ', settings and Learn progress'}.
+            </p>
           </div>
         )}
       </Dialog>

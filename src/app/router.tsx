@@ -1,5 +1,6 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router'
 import { DailyPage } from '../features/daily/DailyPage'
+import { LearnRoute } from '../features/learn/LearnRoute'
 import { ExplorePage } from '../features/explore/ExplorePage'
 import { ListDetailPage } from '../features/lists/ListDetailPage'
 import { PrayersPage } from '../features/prayers/PrayersPage'
@@ -21,6 +22,10 @@ export const routes: RouteObject[] = [
       { path: 'explore', element: <ExplorePage /> },
       { path: 'explore/collections/:listId', element: <ListDetailPage type="collection" key="collection" /> },
       { path: 'settings', element: <SettingsPage /> },
+      {
+        path: 'learn',
+        element: <LearnRoute />,
+      },
       { path: '*', element: <Navigate to="/quran" replace /> },
     ],
   },

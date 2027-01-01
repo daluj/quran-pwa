@@ -48,6 +48,8 @@ Small fixes that don't change behaviour don't need a spec folder.
 
 ## Commands
 
+Node 24 or later (`.nvmrc`).
+
 ```bash
 npm run dev          # dev server (no service worker)
 npm run build        # regenerate data, type-check, production build
@@ -68,11 +70,12 @@ npm run verify:word-audio  # check word counts against the audio CDN (network, ~
 - `src/db/`: Dexie schema (`db.ts`), first-launch seeding (`seed.ts`, `init.ts`),
   lists, bookmarks, settings and backups. Verses/surahs are re-seeded when the
   data hash changes; user tables (`lists`, `listItems`, `bookmarks`,
-  `settings`, `wordAudioDownloads`, `dailyTicks`) are never touched by seeding. Downloaded
+  `settings`, `wordAudioDownloads`, `dailyTicks`, `learnCards`, `learnLog`) are never touched by seeding. Downloaded
   word audio lives in Cache Storage (`word-audio-offline`), summarized by
   `wordAudioDownloads`; backups carry the surah numbers, never the audio.
 - `src/features/`: `quran/` (virtualized feed), `lists/` (shared list pages and
-  save sheet), `prayers/`, `explore/` (search), `settings/`.
+  save sheet), `prayers/`, `daily/`, `learn/` (lazy-loaded; `scheduler.ts` is the only user of `ts-fsrs`),
+  `explore/` (search), `settings/`.
 - `src/lib/`: Arabic normalization (`arabic.ts`), reference parsing
   (`reference.ts`), search and highlighting (`search.ts`), word splitting and
   audio URLs (`words.ts`), the word audio player (`wordAudio.ts`).

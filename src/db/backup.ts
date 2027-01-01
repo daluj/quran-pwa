@@ -3,6 +3,8 @@ import {
   db,
   DEFAULT_SETTINGS,
   type Bookmark,
+  type LearnCard,
+  type LearnLogRow,
   type List,
   type ListItem,
   type QuranDB,
@@ -13,7 +15,7 @@ import { getSettings } from './settings'
 import { markWanted } from './wordAudioDownloads'
 
 // Backup file: everything the user created (lists, their verses, bookmarks,
-// settings). The Quran text isn't included; it ships with the app.
+// settings, Learn progress). The Quran text isn't included; it ships with the app.
 
 export const BACKUP_APP = 'quran-pwa'
 export const BACKUP_FORMAT = 1
@@ -28,6 +30,8 @@ export interface Backup {
   settings: Settings
   /** Surahs whose word audio was on the device; the audio itself isn't included. */
   wordAudioSurahs: number[]
+  /** Absent in backups made before Learn; restoring those keeps the progress on the device. */
+  learn?: { cards: LearnCard[]; log: LearnLogRow[] }
 }
 
 export class BackupError extends Error {
@@ -38,7 +42,15 @@ export class BackupError extends Error {
 }
 
 export async function createBackup(database: QuranDB = db, now = new Date()): Promise<Backup> {
-  const tables = [database.lists, database.listItems, database.bookmarks, database.settings, database.wordAudioDownloads]
+  const tables = [
+    database.lists,
+    database.listItems,
+    database.bookmarks,
+    database.settings,
+    database.wordAudioDownloads,
+    database.learnCards,
+    database.learnLog,
+  ]
   return database.transaction('r', tables, async () => ({
     app: BACKUP_APP,
     format: BACKUP_FORMAT,
@@ -49,12 +61,21 @@ export async function createBackup(database: QuranDB = db, now = new Date()): Pr
     settings: await getSettings(database),
     wordAudioSurahs: (await database.wordAudioDownloads.orderBy('surah').toArray())
       .map((row) => row.surah),
+    learn: {
+      cards: await database.learnCards.toArray(),
+      log: (await database.learnLog.toArray()).map(withoutNumber),
+    },
   }))
 }
 
 export function backupFileName(now = new Date()): string {
   const pad = (n: number) => String(n).padStart(2, '0')
   return `quran-pwa-backup-${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}.json`
+}
+
+/** The log's row numbers are local to a database. */
+function withoutNumber({ entryId, rating, date, reviewedAt, first }: LearnLogRow): LearnLogRow {
+  return { entryId, rating, date, reviewedAt, first }
 }
 
 // --- validation -------------------------------------------------------------
@@ -166,7 +187,59 @@ export function validateBackup(raw: unknown, verseExists: (key: string) => boole
     bookmarks,
     settings,
     wordAudioSurahs: validSurahs(raw.wordAudioSurahs),
+    ...(raw.learn !== undefined && { learn: validLearn(raw.learn) }),
   }
+}
+
+const MEMORY_NUMBERS = [
+  'stability',
+  'difficulty',
+  'state',
+  'reps',
+  'lapses',
+  'scheduledDays',
+  'learningStep',
+] as const
+const SCHEDULE_STATUSES = ['new', 'learning', 'review', 'relearning']
+
+// Cards for words this version doesn't know are kept: another version may have them.
+function validLearn(value: unknown): { cards: LearnCard[]; log: LearnLogRow[] } {
+  if (!isObject(value)) throw new BackupError('“learn” is invalid.')
+  const cards = arrayOf(value.cards, 'learn.cards', (c, i): LearnCard => {
+    const memory = isObject(c) ? c.memory : undefined
+    if (
+      !isObject(c) ||
+      !isString(c.entryId) ||
+      !isTime(c.due) ||
+      !isObject(memory) ||
+      !(isString(memory.cardId) || isTime(memory.cardId)) ||
+      !(memory.stabilityFast === undefined || isTime(memory.stabilityFast)) ||
+      !SCHEDULE_STATUSES.includes(memory.scheduleStatus as string) ||
+      !(memory.lastReviewAt === null || isTime(memory.lastReviewAt)) ||
+      !MEMORY_NUMBERS.every((name) => isTime(memory[name]))
+    ) {
+      throw new BackupError(`Learn word ${i + 1} is invalid.`)
+    }
+    return { entryId: c.entryId, due: c.due, memory: memory as unknown as LearnCard['memory'] }
+  })
+  if (new Set(cards.map((c) => c.entryId)).size !== cards.length) {
+    throw new BackupError('The file has the same Learn word twice.')
+  }
+  const log = arrayOf(value.log, 'learn.log', (row, i): LearnLogRow => {
+    if (
+      !isObject(row) ||
+      !isString(row.entryId) ||
+      (row.rating !== 'forgot' && row.rating !== 'good') ||
+      !isString(row.date) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(row.date) ||
+      !isTime(row.reviewedAt) ||
+      typeof row.first !== 'boolean'
+    ) {
+      throw new BackupError(`Learn review ${i + 1} is invalid.`)
+    }
+    return withoutNumber(row as unknown as LearnLogRow)
+  })
+  return { cards, log }
 }
 
 /** Surah numbers from an optional list: integers 1–114, no duplicates; anything else is ignored. */
@@ -195,7 +268,15 @@ export async function parseBackupFile(text: string, database: QuranDB = db): Pro
 export async function restoreBackup(backup: Backup, database: QuranDB = db): Promise<void> {
   await database.transaction(
     'rw',
-    [database.lists, database.listItems, database.bookmarks, database.settings, database.wordAudioDownloads],
+    [
+      database.lists,
+      database.listItems,
+      database.bookmarks,
+      database.settings,
+      database.wordAudioDownloads,
+      database.learnCards,
+      database.learnLog,
+    ],
     async () => {
       await Promise.all([
         database.lists.clear(),
@@ -212,6 +293,12 @@ export async function restoreBackup(backup: Backup, database: QuranDB = db): Pro
       // Downloads on this device are kept (the audio isn't user data); the
       // backup's surahs not yet here are listed to download again.
       await markWanted(backup.wordAudioSurahs, database)
+      if (backup.learn) {
+        await database.learnCards.clear()
+        await database.learnLog.clear()
+        await database.learnCards.bulkAdd(backup.learn.cards)
+        await database.learnLog.bulkAdd(backup.learn.log.map(withoutNumber))
+      }
     },
   )
 }
@@ -222,6 +309,8 @@ export interface BackupSummary {
   verses: number
   bookmarks: number
   wordAudioSurahs: number
+  /** Studied words; undefined when the backup holds no Learn progress. */
+  learnWords: number | undefined
 }
 
 export function summarizeBackup(backup: Backup): BackupSummary {
@@ -231,5 +320,6 @@ export function summarizeBackup(backup: Backup): BackupSummary {
     verses: backup.listItems.length,
     bookmarks: backup.bookmarks.length,
     wordAudioSurahs: backup.wordAudioSurahs.length,
+    learnWords: backup.learn?.cards.length,
   }
 }
