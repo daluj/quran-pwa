@@ -83,6 +83,9 @@ npm run verify:word-audio  # check word counts against the audio CDN (network, ~
 
 - **Surahs are shown by number only** ("Surah 2", "2:255"). Never add surah
   names (transliterated or Arabic) anywhere in the UI or data.
+- **Word meanings** are edited only in `data/curated/vocabulary.json` (`TODO` is the placeholder);
+  `vocabulary-review.md` and `src/data/vocabulary.json` are generated. Only a person sets
+  `"status": "reviewed"`. Entry IDs are stable: never renumber or reuse one.
 - **Never edit `data/raw/`.** Change the build script and run `npm run data`.
   `normalizeArabic` output is baked into `textArabicPlain`: after touching
   `src/lib/arabic.ts`, `npm run data` must report the same version hash unless

@@ -3,27 +3,28 @@
 ## Scope
 
 Build the data behind the future **Learn** tab: a frequency ranking of every
-word unit in the Quran, and complete entries (meaning with evidence, taught
-form, example verses) for the 50 most frequent units. Data only: nothing in
+word unit in the Quran, and entries (editable meaning, taught form, example
+verses) for the 50 most frequent units. Data only: nothing in
 the app changes for the user. Phases 18 to 22 build on it.
 
 ### Included
 
-- Morphology and English word-by-word files in `data/raw/`, pinned and credited.
+- The morphology file in `data/raw/`, pinned and credited.
 - A pure, tested ranking of all units (rules below).
-- A check that the morphology, the word-by-word file and our Tanzil text number words the same way.
+- A check that the morphology and our Tanzil text number words the same way.
 - Generated `src/data/vocabulary.json`, committed, built by `npm run data`.
-- Hand-maintained `data/curated/vocabulary.json`: splits and glosses with their status and evidence.
+- Hand-maintained `data/curated/vocabulary.json`: one line per entry with its meaning and status.
+  Meanings start as the placeholder `TODO`.
 - A readable review sheet, `data/curated/vocabulary-review.md`, generated from the same data.
 
 Fields of one generated entry:
 
 | Field | Meaning |
 | --- | --- |
-| `id` | Stable ID (`N:<lemma>`, plus a suffix for splits). Never derived from rank, never reused |
+| `id` | Stable ID (`<pos>:<lemma>`, plus `#<suffix>` for splits). Never derived from rank, never reused |
 | `rank`, `count` | Position of the parent unit; occurrences of this entry |
 | `lemma`, `pos`, `root` | From the morphology; `root` is optional |
-| `gloss` | `primary` (1 to 4 words), up to two `senses`, `status`: `draft`, `needs-review` or `reviewed` |
+| `gloss` | `primary` (1 to 4 words, or `TODO`), up to two `senses`, `status`: `draft`, `needs-review` or `reviewed` |
 | `anchor` | Word reference `surah:ayah:word` of the form taught first |
 | `examples` | Up to 5 word references, one per verse |
 
@@ -78,25 +79,31 @@ happens before splitting; each new entry keeps its parent's rank and has its own
 | Relative (8, 1,468) | masculine 304, feminine 68, masculine plural 1,080 | 16 dual and feminine plural |
 | Demonstrative (11, 1,058) | this: masculine 226, feminine 47, plural 46; that: masculine 479, feminine 43, plural 206 | 11 bare and dual |
 
+"This" has the attention prefix (`ATT`); "that" has no `ATT` but a distance or
+address suffix (`DIST`, `ADDR`). Forms with neither are bare.
+
 The top 50 units therefore give **57 entries**.
 
 ## Decisions
 
 - **50 units first** (owner, 2027-01-01). Enough to test a real study session in
   phase 18 before spending review effort on 300.
-- **Glosses are drafted from published word-by-word data, with evidence**
-  (owner). That data is contextual ("in the earth"), so it can't be used as a
-  meaning directly. For each entry, collect its contextual glosses with counts
-  and write a short gloss; every sense needs at least one supporting reference.
-  Never write a gloss from memory alone.
+- **Meanings are placeholders** (owner, 2027-01-01). The word-by-word translation
+  needs permission, so it isn't used and no source replaces it for now. The
+  owner fills in `data/curated/vocabulary.json` by hand; no evidence references
+  are required.
 - **Only a person sets `reviewed`.** Function words, words with theological
   weight and conflicting evidence are `needs-review`. The owner doesn't read
   Arabic yet, so an outside reader is needed. Later phases label unreviewed
   meanings "Draft meaning".
-- **Learn is for personal use, always** (owner). The corpus is GPL, its site
-  excludes commercial use, and the terms of the word-by-word data and audio are
-  not confirmed. The GitHub repository was **public** on 2027-01-01, so it must
-  become private before any of this data is pushed (plan, group 1).
+- **Learn is for personal use, always** (owner). The corpus is GPL, its terms
+  say the file may not be changed, and the terms of the audio are not confirmed.
+- **The repository stays public** (owner, 2027-01-01, replacing the earlier
+  decision to make it private first). Pushing the morphology there redistributes
+  it, whatever the intended use. Its copyright notice is reproduced in
+  `data/raw/SOURCES.md`, which also says the fork is a modified version.
+- **Nothing that needs permission is committed.** The word-by-word translation
+  stays out until its rights holder agrees.
 - **The corrected fork of the corpus**, not the original v0.4: it fixes lemmas
   and uses Arabic instead of Buckwalter. Its lemma changes affect the ranking, so the commit is pinned.
 - **Part of `npm run data`**, so CI's stale-data check also covers it. The build
@@ -108,7 +115,8 @@ The top 50 units therefore give **57 entries**.
   verse, ties broken by reference. Word audio pronounces the form in the verse,
   not the dictionary form, so text and audio must share one reference.
 - **Examples:** whole verses of at most 25 words, preferring different written
-  forms, then the fewest units ranked below 50, then the shortest verse. Every top-50 unit has at least 142 eligible verses.
+  forms, then the fewest unit occurrences ranked below 50, then the shortest verse,
+  then the reference. Every top-50 unit has at least 142 eligible verses.
 - **No new dependencies.** Use the JSON export, not SQLite.
 
 ## Context
@@ -119,16 +127,14 @@ The top 50 units therefore give **57 entries**.
 - [tech-stack.md](../tech-stack.md); data pipeline in `scripts/build-quran-data.ts` and `scripts/quran-data.ts`.
 - `src/lib/words.ts` (`splitWords`) already defines word numbering. Compared with
   the morphology: 6,232 of 6,236 verses have the same word count and identical
-  consonants. The other four (2:181, 8:6, 13:37, 37:130) are already in the exceptions list.
+  consonants (comparing plain letters only: no vowel marks, hamzas or small
+  signs, and without the ى that only carries a dagger alif). The other four (2:181, 8:6, 13:37, 37:130) are already in the exceptions list.
 
 ### Sources
 
 | Data | Source | Status |
 | --- | --- | --- |
 | Morphology | `github.com/mustafa0x/quran-morphology`, commit `8f38b39016824284f9ed16ae15069ff9102c4acf`, `quran-morphology.txt`, SHA-256 `742bfac59941b2cb09736d5b7aae694af50792261fb8450cbf6afafcc340645f` | GPL (Quranic Arabic Corpus v0.4, Kais Dukes). Credit it and link `corpus.quran.com`. The original terms say the file may not be changed; the fork did change it |
-| English word by word | QUL, `qul.tarteel.ai/resources/translation` | Exact dataset, format and terms **to confirm** |
-| Fallback | Quran Foundation Content API, downloaded once by hand | Needs a client ID and secret. Don't use `api.quran.com/api/v4`: deprecated on 2026-12-01 |
-
 ### Decisions for the whole Learn feature
 
 - Goal: recognise frequent words when reading. Arabic to English only.

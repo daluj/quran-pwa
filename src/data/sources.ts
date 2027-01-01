@@ -5,6 +5,11 @@ export const SOURCES = {
     url: 'https://tanzil.net',
     license: 'Creative Commons Attribution 3.0',
   },
+  morphology: {
+    name: 'Quranic Arabic Corpus morphology (corrected fork)',
+    url: 'http://corpus.quran.com',
+    license: 'GNU General Public License',
+  },
   wordAudio: {
     name: 'Quran.com word-by-word audio',
     url: 'https://quran.com',

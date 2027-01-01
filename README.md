@@ -1,6 +1,8 @@
 # Quran PWA
 
-An offline-first Progressive Web App for reading the Quran, saving verses into
+An offline-first Progressive Web App, built for its owner's personal use (a
+public release is out of scope while the licences of the data and audio are
+unconfirmed), for reading the Quran, saving verses into
 personal collections, and organizing verses used in prayer (du'a) by topic. The
 layout follows the feed / lists / explore patterns of X.com, with its own
 branding.
@@ -57,7 +59,7 @@ npm run dev
 | `npm run dev`       | Start the dev server                                            |
 | `npm run build`     | Regenerate Quran data, type-check and build for production      |
 | `npm run preview`   | Serve the production build (use this to test offline / install) |
-| `npm run data`      | Rebuild `src/data/*.json` from `data/raw/`                      |
+| `npm run data`      | Rebuild `src/data/*.json` from `data/raw/` and `data/curated/`  |
 | `npm run verify:word-audio` | Check word counts against the audio CDN (network, ~6 min) |
 | `npm test`          | Run unit, component and accessibility (axe) tests               |
 | `npm run lint`      | Lint                                                            |
@@ -89,7 +91,8 @@ this automatically when the output has no `404.html`.
 
 ```
 specs/               Mission, tech stack, roadmap, and a spec folder per feature
-data/raw/            Raw Tanzil files (never edited) and SOURCES.md
+data/raw/            Raw Tanzil and morphology files (never edited) and SOURCES.md
+data/curated/        Hand-written word meanings and the generated review sheet
 scripts/             build-quran-data.ts: parses, validates, writes src/data/;
                      verify-word-audio.ts: checks word audio against the CDN
 src/
@@ -126,6 +129,19 @@ to verse 1 of surahs 2–114 (except 9), and writes `src/data/` with both transl
 `translations.es`). A content hash
 is stored as the data version; when it changes, the app re-seeds IndexedDB on
 the next launch without touching user data.
+
+- **Word morphology:** [Quranic Arabic Corpus](http://corpus.quran.com) (GPL), from a corrected
+  fork — `data/raw/quran-morphology.txt`
+
+### Word meanings
+
+The 50 most frequent words (57 entries) are prepared for a future Learn tab; nothing in the app shows
+them yet. Their meanings are placeholders. To fill them in:
+
+1. Open `data/curated/vocabulary-review.md` to see each word and some verses that use it.
+2. In `data/curated/vocabulary.json`, find the line with the same ID and replace `TODO`
+   (1 to 4 words; up to two extra `senses`).
+3. Run `npm run data` and commit the changed files.
 
 The default prayer topics and collections, with their verses, are defined in
 `src/data/default-lists.json` and created on first launch. Tests check that

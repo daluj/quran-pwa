@@ -76,3 +76,57 @@ Not a file in this folder: the app plays it from the network.
   have no word audio. Regenerate with `npm run verify:word-audio`.
 - **Offline:** words the user plays are cached in the browser (`word-audio`
   cache, up to 1500 files for 30 days); nothing is bundled.
+
+## English word by word — not imported (permission required)
+
+Checked on 2027-01-01 for the Learn feature. **No file from this source is in the repository.**
+
+- **Name:** English Word by Word Translation (QUL)
+- **Translator:** Dr. Shehnaz Shaikh (first published 2009-2017, according to QUL)
+- **URL:** https://qul.tarteel.ai/resources/translation/english-word-by-word-translation
+- **Origin given by QUL:** https://www.islamicstudies.info/quran/wordtranslation.php?ch=1
+- **Format:** JSON (541 KB) or SQLite; SQLite columns `surah_number`, `ayah_number`,
+  `word_number`, `text`. The download needs a free account.
+- **License:** "Permission required", all rights reserved. QUL says to ask the rights holder
+  before any use beyond reading it on QUL, including changing or sharing it, and to credit the
+  author and the rights holder. QUL marks this licence information as "unverified".
+- **Sample:** none; the file hasn't been downloaded.
+
+## Quran morphology — `quran-morphology.txt`
+
+- **Name:** Quranic Arabic Corpus morphology, corrected fork
+- **Source:** https://github.com/mustafa0x/quran-morphology, commit
+  `8f38b39016824284f9ed16ae15069ff9102c4acf`, file `quran-morphology.txt`
+- **SHA-256:** `742bfac59941b2cb09736d5b7aae694af50792261fb8450cbf6afafcc340645f`
+- **Original:** Quranic Arabic Corpus v0.4, Kais Dukes — http://corpus.quran.com
+- **Modified version:** the fork changes the original (Arabic instead of Buckwalter,
+  lemma and root fixes, among others) and its file carries no copyright notice. The
+  original's terms say changing it is not allowed. Used here unmodified from the fork.
+- **License:** GNU General Public License. The terms of use shown at
+  http://corpus.quran.com/download/ (read on 2027-01-01) include this notice:
+
+```
+Quranic Arabic Corpus (Version 0.4)
+Copyright (C) 2011 Kais Dukes
+License: GNU General Public License
+
+The Quranic Arabic Corpus includes syntactic and morphological
+annotation of the Quran, and builds on the verified Arabic text
+distributed by the Tanzil project.
+
+TERMS OF USE:
+
+- Permission is granted to copy and distribute verbatim copies
+  of this file, but CHANGING IT IS NOT ALLOWED.
+
+- This annotation can be used in any website or application,
+  provided its source (the Quranic Arabic Corpus) is clearly
+  indicated, and a link is made to http://corpus.quran.com to enable
+  users to keep track of changes.
+
+- This copyright notice shall be included in all verbatim copies
+  of the text, and shall be reproduced appropriately in all works
+  derived from or containing substantial portion of this file.
+
+Please check updates at: http://corpus.quran.com/download
+```

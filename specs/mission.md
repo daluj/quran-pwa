@@ -1,13 +1,13 @@
 # Mission
 
-Quran is a free, offline-first app for reading the Quran, keeping the verses
-that matter to you, and organizing the verses you use in prayer (du'a) by
-topic. It installs from the browser on phones and computers and works without
-a connection after the first visit.
+Quran is an offline-first app, built for its owner's personal use, for reading
+the Quran, keeping the verses that matter, and organizing the verses used in
+prayer (du'a) by topic. It installs from the browser on phones and computers
+and works without a connection after the first visit.
 
 ## Purpose
 
-Give Muslims a calm, fast, trustworthy place to read and return to the Quran:
+A calm, fast, trustworthy place to read and return to the Quran:
 
 - **Read** all 6,236 verses in the Uthmani script with an English or Spanish translation,
   and pick up where you left off (last read, last recited).
@@ -22,9 +22,9 @@ phone.
 
 ## Primary Audience
 
-**Muslims, as a free public app.** Readers range from those who read Arabic
-fluently to those who rely on the English translation, mostly on phones, often
-with poor or no connectivity (travel, mosques, commutes).
+**The owner, for personal use**, mostly on a phone, often with poor or no
+connectivity (travel, mosques, commutes). A public release is out of scope
+while the licences of the data and audio are unconfirmed.
 
 ## Principles
 
