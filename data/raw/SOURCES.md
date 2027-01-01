@@ -76,3 +76,18 @@ Not a file in this folder: the app plays it from the network.
   have no word audio. Regenerate with `npm run verify:word-audio`.
 - **Offline:** words the user plays are cached in the browser (`word-audio`
   cache, up to 1500 files for 30 days); nothing is bundled.
+
+## English word by word — not imported (permission required)
+
+Checked on 2027-01-01 for the Learn feature. **No file from this source is in the repository.**
+
+- **Name:** English Word by Word Translation (QUL)
+- **Translator:** Dr. Shehnaz Shaikh (first published 2009-2017, according to QUL)
+- **URL:** https://qul.tarteel.ai/resources/translation/english-word-by-word-translation
+- **Origin given by QUL:** https://www.islamicstudies.info/quran/wordtranslation.php?ch=1
+- **Format:** JSON (541 KB) or SQLite; SQLite columns `surah_number`, `ayah_number`,
+  `word_number`, `text`. The download needs a free account.
+- **License:** "Permission required", all rights reserved. QUL says to ask the rights holder
+  before any use beyond reading it on QUL, including changing or sharing it, and to credit the
+  author and the rights holder. QUL marks this licence information as "unverified".
+- **Sample:** none; the file hasn't been downloaded.

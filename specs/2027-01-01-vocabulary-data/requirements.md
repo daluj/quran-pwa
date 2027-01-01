@@ -126,7 +126,7 @@ The top 50 units therefore give **57 entries**.
 | Data | Source | Status |
 | --- | --- | --- |
 | Morphology | `github.com/mustafa0x/quran-morphology`, commit `8f38b39016824284f9ed16ae15069ff9102c4acf`, `quran-morphology.txt`, SHA-256 `742bfac59941b2cb09736d5b7aae694af50792261fb8450cbf6afafcc340645f` | GPL (Quranic Arabic Corpus v0.4, Kais Dukes). Credit it and link `corpus.quran.com`. The original terms say the file may not be changed; the fork did change it |
-| English word by word | QUL, `qul.tarteel.ai/resources/translation` | Exact dataset, format and terms **to confirm** |
+| English word by word | QUL, `qul.tarteel.ai/resources/translation` | "English Word by Word Translation": **permission required** (all rights reserved), checked 2027-01-01, see `data/raw/SOURCES.md`. Waiting for the owner's decision |
 | Fallback | Quran Foundation Content API, downloaded once by hand | Needs a client ID and secret. Don't use `api.quran.com/api/v4`: deprecated on 2026-12-01 |
 
 ### Decisions for the whole Learn feature
